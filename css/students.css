@@ -1,0 +1,206 @@
+/* ===== GLOBAL STYLING ===== */
+html, body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #eee;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    position: relative;
+}
+
+/* ===== BACKGROUND IMAGE + XIRA ===== */
+body::before {
+    content: "";
+    position: fixed; /* ekranda barqaror turadi */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../assets/group_pic.jpg') center/cover no-repeat;
+    filter: brightness(0.5) blur(1px); /* xira va silliq qilish */
+    z-index: -1; /* kontent ortida */
+}
+
+/*=========== students part ===================*/
+
+/* ===== HERO WRAPPER ===== */
+.hero_wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* ===== LIBRARY HEADER ===== */
+.library{
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease-in-out;
+    width: 900px;
+    max-width: 95%;
+    margin-bottom: 50px;
+
+    /* ===== ANIMATION ===== */
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: fadeSlideDown 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+.library:hover {
+    transform: scale(1.05) translateY(-5px);
+    cursor: pointer;
+}
+
+/* ===== CARD SECTION ===== */
+.card_section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    justify-items: center;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ===== STUDENT CARD ===== */
+.student {
+    color: white;
+    font-size: 20px;
+    width: 250px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    /* ===== BACKGROUND + BLUR ===== */
+    background: rgba(28, 28, 28, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    /* ===== ANIMATION ===== */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlideUp 0.8s ease forwards;
+}
+
+/* ===== HOVER EFFECT ===== */
+.student:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== STUDENT IMAGE ===== */
+.student img{
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* ===== BUTTONS ===== */
+.main_btns{
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.btn_about{
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background-color: #00d4ff;
+    font-size: 15px;
+    color: #ffffff;
+    transition: background-color 0.3s ease;
+}
+
+.btn_about:hover{
+    background-color: #0077aa;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 1000px){
+    .card_section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 650px){
+    .card_section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== STAGGERED CARD ANIMATION ===== */
+.card_section .student:nth-child(1){ animation-delay: 0.4s; }
+.card_section .student:nth-child(2){ animation-delay: 0.6s; }
+.card_section .student:nth-child(3){ animation-delay: 0.8s; }
+.card_section .student:nth-child(4){ animation-delay: 1s; }
+.card_section .student:nth-child(5){ animation-delay: 1.2s; }
+.card_section .student:nth-child(6){ animation-delay: 1.4s; }
+
+@media screen and (max-width: 650px){
+    .library{
+        font-size: 22px; /* header kichikroq bo'ladi */
+        padding: 12px 20px;
+    }
+
+    .student {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .student img {
+        height: 180px; /* rasm ham kichikroq */
+    }
+}
+
+
+@media screen and (max-width: 650px){
+    body {
+        padding-top: 80px;
+    }
+}

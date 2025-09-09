@@ -1,0 +1,157 @@
+/* ===== GLOBAL STYLING ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #eee;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* ===== BACKGROUND IMAGE + XIRA ===== */
+body::before {
+    content: "";
+    position: fixed; /* ekranda barqaror turadi */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../assets/group_pic.jpg') center/cover no-repeat;
+    filter: brightness(0.5) blur(1px); /* xira va silliq qilish */
+    z-index: -1; /* kontent ortida */
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main_wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    flex-wrap: wrap;
+    z-index: 3;
+    position: relative;
+    margin-top: 250px;
+
+}
+
+/* ===== HEADER ===== */
+.header_wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 500px;
+    animation: slideFromLeft 1s ease-out forwards;
+    opacity: 0;
+    z-index: 3;
+}
+
+.header_wrapper h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #00a6ff; /* chuqur ko‘k qora rang */
+}
+
+.header_wrapper h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.header_wrapper p {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+/* ===== IMAGE WRAPPER ===== */
+.img_wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: slideFromBottom 1s ease-out forwards;
+    opacity: 0;
+    z-index: 3;
+}
+
+.img_wrapper .uni_img {
+    width: 600px;
+    max-width: 90%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.img_wrapper .group_img {
+    width: 300px;
+    max-width: 60%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.img_wrapper .group_img:hover {
+    transform: scale(1.05) translateY(-5px);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideFromLeft {
+    0% {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideFromBottom {
+    0% {
+        transform: translateY(100px) scale(0.95);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 900px) {
+    .main_wrapper {
+        flex-direction: column;
+        gap: 50px;
+        align-items: center;
+        padding-top: 100px;
+    }
+
+    .header_wrapper {
+        text-align: center;
+        align-items: center;
+    }
+
+    .img_wrapper .uni_img {
+        width: 90%;
+    }
+
+    .img_wrapper .group_img {
+        width: 50%;
+        bottom: -40px;
+        left: -20px;
+    }
+}
